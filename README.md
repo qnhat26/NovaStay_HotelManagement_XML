@@ -1,0 +1,1 @@
+# NovaStay_HotelManagement_XML
