@@ -1,0 +1,50 @@
+@model List<Invoice>
+
+@{
+    ViewData["Title"] = "Hóa đơn";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">BILLING</p>
+        <h1>Hóa đơn &amp; thanh toán</h1>
+        <p class="muted">Theo dõi hóa đơn đã lập và công nợ.</p>
+    </div>
+</div>
+<section class="panel">
+    <div class="filter">
+        <a asp-action="Index" class="btn secondary">Tất cả</a>
+        <a asp-action="Index" asp-route-status="unpaid" class="btn secondary">Chưa thanh toán</a>
+        <a asp-action="Index" asp-route-status="paid" class="btn secondary">Đã thanh toán</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã hóa đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày lập</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var i in Model)
+                {
+                    <tr>
+                        <td>@i.Code</td>
+                        <td>@i.Booking.Customer.FullName</td>
+                        <td>@i.IssuedAt.ToString("dd/MM/yyyy")</td>
+                        <td>@Labels.Money(i.Total)</td>
+                        <td><span class="tag @(i.PaidAt!=null?"CheckedOut":"Reserved")">@(i.PaidAt!=null?"Đã thanh toán":"Chưa thanh toán")</span></td>
+                        <td><a asp-action="Detail" asp-route-id="@i.Id" class="btn small secondary">Chi tiết →</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (!Model.Any())
+    {
+        <p class="empty">Chưa có hóa đơn.</p>
+    }
+</section>

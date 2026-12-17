@@ -1,0 +1,176 @@
+@model List<Booking>
+
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+
+<div class="hero">
+
+    <div>
+        <p class="eyebrow">
+            FRONT DESK / @DateTime.Today.ToString("dd.MM.yyyy")
+        </p>
+
+        <h1>Chào mừng đến NovaStay.</h1>
+
+        <p>
+            Toàn bộ hoạt động lưu trú, dịch vụ
+            và thanh toán trong một không gian làm việc.
+        </p>
+
+        <a class="btn white"
+           asp-controller="Bookings"
+           asp-action="Edit">
+            + Đặt phòng mới
+        </a>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+        <span>NS</span>
+
+        <div>
+            STAY
+            <br />
+            MANAGEMENT
+        </div>
+    </div>
+
+</div>
+
+<div class="section-title">
+
+    <div>
+        <p class="eyebrow">LIVE OVERVIEW</p>
+        <h2>Vận hành hôm nay</h2>
+    </div>
+
+    <a asp-controller="Rooms" asp-action="Index">
+        Xem danh sách phòng →
+    </a>
+
+</div>
+
+<div class="metrics">
+
+    <article>
+        <small>Tổng số phòng</small>
+        <strong>@ViewBag.Rooms</strong>
+        <span>Danh mục phòng</span>
+    </article>
+
+    <article>
+        <small>Đang lưu trú</small>
+        <strong>@ViewBag.Occupied</strong>
+        <span>Phòng đang có khách</span>
+    </article>
+
+    <article>
+        <small>Nhận phòng hôm nay</small>
+        <strong>@ViewBag.Arrivals</strong>
+        <span>Đang chờ khách đến</span>
+    </article>
+
+    <article>
+        <small>Trả phòng đến hạn</small>
+        <strong>@ViewBag.Departures</strong>
+        <span>Cần xử lý</span>
+    </article>
+
+    <article>
+        <small>Chưa thanh toán</small>
+        <strong>@ViewBag.Pending</strong>
+        <span>Hóa đơn còn mở</span>
+    </article>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <article class="accent">
+            <small>Doanh thu hôm nay</small>
+
+            <strong>
+                @Labels.Money((decimal)ViewBag.Revenue)
+            </strong>
+
+            <span>Chỉ hóa đơn đã thanh toán</span>
+        </article>
+    }
+
+</div>
+
+<section class="panel">
+
+    <div class="panel-head">
+
+        <div>
+            <p class="eyebrow">RECENT ACTIVITY</p>
+            <h2>Đặt phòng gần đây</h2>
+        </div>
+
+        <a class="btn secondary"
+           asp-controller="Bookings"
+           asp-action="Index">
+            Tất cả phiếu
+        </a>
+
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Khách hàng</th>
+                    <th>Phòng</th>
+                    <th>Nhận / trả</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var b in Model)
+                {
+                    <tr>
+                        <td>
+                            <a asp-controller="Bookings"
+                               asp-action="Detail"
+                               asp-route-id="@b.Id">
+                                @b.Code
+                            </a>
+                        </td>
+
+                        <td>@b.Customer.FullName</td>
+
+                        <td>@b.Room.Code</td>
+
+                        <td>
+                            @b.Arrival.ToString("dd/MM")
+                            –
+                            @b.Departure.ToString("dd/MM")
+                        </td>
+
+                        <td>
+                            <span class="tag @b.Status">
+                                @Labels.Status(b.Status)
+                            </span>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty">
+            Chưa có phiếu đặt phòng.
+            Bắt đầu bằng nút Đặt phòng mới.
+        </div>
+    }
+
+</section>

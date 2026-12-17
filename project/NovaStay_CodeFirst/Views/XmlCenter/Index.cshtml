@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "XML Center";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">DATA EXCHANGE</p>
+        <h1>XML Center</h1>
+        <p class="muted">Trao đổi dữ liệu có kiểm tra, SQL Server luôn là nguồn chính.</p>
+    </div>
+</div>
+<div class="detail-grid">
+    <section class="panel">
+        <h2>01 / Xuất dữ liệu</h2>
+        <p class="muted">Tải XML trực tiếp từ dữ liệu hiện hành.</p>
+        @foreach (var item in new[]{("customers","Khách hàng"),("rooms","Phòng"),("services","Dịch vụ"),("bookings","Đặt phòng & hóa đơn")})
+        {
+            <div class="export-row">
+                <strong>@item.Item2</strong>
+                <div class="actions">
+                    <a asp-action="Preview" asp-route-kind="@item.Item1" class="btn small secondary">Xem XML</a>
+                    <a asp-action="Export" asp-route-kind="@item.Item1" class="btn small primary">Tải XML</a>
+                    @if (item.Item1=="customers"||item.Item1=="services")
+                    {
+                        <a asp-action="Html" asp-route-kind="@item.Item1" class="btn small secondary">HTML</a>
+                    }
+                </div>
+            </div>
+        }
+    </section>
+    <section class="panel">
+        <h2>02 / Nhập danh mục</h2>
+        <p class="muted">Thêm mới hoặc cập nhật theo mã; không xóa bản ghi vắng mặt. Không nhập trạng thái lưu trú/hóa đơn.</p>
+        <form asp-action="Import" method="post" enctype="multipart/form-data" data-confirm="Nhập và cập nhật danh mục theo mã?">
+            <label class="field">
+                Loại dữ liệu
+                <select name="kind">
+                    <option value="customers">Khách hàng · XmlDocument</option>
+                    <option value="rooms">Phòng · XDocument</option>
+                    <option value="services">Dịch vụ · XDocument</option>
+                </select>
+            </label>
+            <label class="field">
+                Tệp XML (tối đa 2 MB)
+                <input name="file" type="file" accept=".xml" required/>
+            </label>
+            <button class="btn primary">Nhập XML</button>
+        </form>
+    </section>
+</div>
+<section class="panel">
+    <p class="eyebrow">MYSQL → XML → SQL SERVER</p>
+    <h2>03 / Đồng bộ dịch vụ từ MySQL</h2>
+    <p class="muted">Nguồn tùy chọn. Cấu hình MySqlSource trước khi sử dụng. Đơn giá dịch vụ đã phát sinh không bị thay đổi.</p>
+    <div class="actions">
+        <a asp-action="MySqlExport" class="btn secondary">Tải XML từ MySQL</a>
+        <form asp-action="Sync" method="post" data-confirm="Đồng bộ tất cả dịch vụ từ MySQL?">
+            <button class="btn primary">Đồng bộ qua XML</button>
+        </form>
+    </div>
+</section>

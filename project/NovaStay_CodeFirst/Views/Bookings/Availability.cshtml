@@ -1,0 +1,50 @@
+@model List<Room>
+
+@{
+    ViewData["Title"] = "Phòng khả dụng";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">AVAILABILITY</p>
+        <h1>Kiểm tra phòng trống</h1>
+        <p class="muted">Tìm phòng theo khoảng ngày và số khách trước khi tạo phiếu.</p>
+    </div>
+    <a asp-action="Index" class="btn secondary">← Đặt phòng</a>
+</div>
+<section class="panel">
+    <div asp-validation-summary="All" class="validation"></div>
+    <form class="filter" method="get">
+        <label>
+            Ngày nhận
+            <input type="date" name="arrival" value="@ViewBag.Arrival" required/>
+        </label>
+        <label>
+            Ngày trả
+            <input type="date" name="departure" value="@ViewBag.Departure" required/>
+        </label>
+        <label>
+            Số khách
+            <input type="number" name="guests" min="1" max="30" value="@ViewBag.Guests" required/>
+        </label>
+        <button class="btn primary">Tìm phòng</button>
+    </form>
+    <p class="muted">Phòng chờ dọn có thể được đặt cho lịch phù hợp, nhưng phải dọn xong trước khi nhận khách. Hệ thống kiểm tra lại khi lưu.</p>
+    <div class="room-grid">
+        @foreach (var r in Model)
+        {
+            <article class="room-card">
+                <div class="room-top">
+                    <h2>@r.Code</h2>
+                    <span class="tag">@(r.RoomType?.Name)</span>
+                </div>
+                <p>@r.Name · @(r.RoomType?.Capacity) khách</p>
+                <p class="price">@Labels.Money(r.NightlyRate) / đêm</p>
+                <a class="btn primary" asp-action="Edit" asp-route-roomId="@r.Id" asp-route-arrival="@ViewBag.Arrival" asp-route-departure="@ViewBag.Departure" asp-route-guests="@ViewBag.Guests">Chọn phòng →</a>
+            </article>
+        }
+    </div>
+    @if (!Model.Any())
+    {
+        <p class="empty">Không có phòng phù hợp.</p>
+    }
+</section>

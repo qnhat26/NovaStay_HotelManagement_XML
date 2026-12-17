@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<DichVuList>
+  <DichVu MaDV="DV99" TenDV="Mẫu hợp lệ" DonGia="10000" DonViTinh="Lần" TrangThai="Đang cung cấp"/>
+  <DichVu MaDV="DV98" TenDV="Mẫu lỗi" DonGia="-10" DonViTinh="Lần" TrangThai="Đang cung cấp"/>
+</DichVuList>

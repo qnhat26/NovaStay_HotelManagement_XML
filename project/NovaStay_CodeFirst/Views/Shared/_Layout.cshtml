@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] · NovaStay</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var current = ViewContext.RouteData.Values["controller"]?.ToString();
+        var admin = User.IsInRole("Admin");
+    }
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="shell">
+            <aside class="sidebar" id="sidebar">
+
+                <a class="brand" asp-controller="Home" asp-action="Index">
+                    <span class="mark">N</span>
+                    <span>
+                        NovaStay
+                        <span class="brand-sub">HOTEL MANAGEMENT</span>
+                    </span>
+                </a>
+
+                <p class="nav-label">WORKSPACE</p>
+
+                <nav>
+                    @foreach (var item in new[]
+                    {
+                        ("Home", "▦", "Tổng quan"),
+                        ("Bookings", "▤", "Đặt phòng"),
+                        ("Rooms", "▥", "Sơ đồ phòng"),
+                        ("Customers", "♙", "Khách hàng"),
+                        ("Services", "◇", "Dịch vụ"),
+                        ("Invoices", "▧", "Hóa đơn"),
+                        ("Search", "⌕", "Tra cứu nhanh")
+                    })
+                    {
+                        <a class="@(current == item.Item1 ? "active" : "")"
+                           asp-controller="@item.Item1"
+                           asp-action="Index">
+                            <span class="nav-icon">@item.Item2</span>
+                            @item.Item3
+                        </a>
+                    }
+                </nav>
+
+                @if (admin)
+                {
+                    <p class="nav-label">QUẢN TRỊ</p>
+
+                    <nav>
+                        @foreach (var item in new[]
+                        {
+                            ("RoomTypes", "◈", "Loại phòng"),
+                            ("Staff", "♟", "Nhân viên"),
+                            ("Reports", "▥", "Doanh thu"),
+                            ("XmlCenter", "⌘", "XML Center")
+                        })
+                        {
+                            <a class="@(current == item.Item1 ? "active" : "")"
+                               asp-controller="@item.Item1"
+                               asp-action="Index">
+                                <span class="nav-icon">@item.Item2</span>
+                                @item.Item3
+                            </a>
+                        }
+                    </nav>
+                }
+
+                <div class="side-bottom">
+                    <span class="dot"></span>
+                    Hệ thống vận hành
+                    <br />
+                    <small>NovaStay · v1.0</small>
+                </div>
+
+            </aside>
+
+            <main class="workspace">
+
+                <header class="topbar">
+                    <div class="top-left">
+                        <button type="button"
+                                id="menu-toggle"
+                                class="btn ghost"
+                                aria-label="Mở menu">
+                            ☰
+                        </button>
+
+                        <span class="crumb">
+                            Vận hành khách sạn / @ViewData["Title"]
+                        </span>
+                    </div>
+
+                    <div class="account">
+                        <span class="avatar">
+                            @(string.IsNullOrEmpty(User.Identity.Name)
+                                ? "U"
+                                : User.Identity.Name.Substring(0, 1).ToUpperInvariant())
+                        </span>
+
+                        <div>
+                            <strong>@User.Identity.Name</strong>
+                            <small>@(admin ? "Quản trị viên" : "Lễ tân")</small>
+                        </div>
+
+                        <a class="btn small ghost"
+                           asp-controller="Account"
+                           asp-action="Password">
+                            Đổi mật khẩu
+                        </a>
+
+                        <form method="post"
+                              asp-controller="Account"
+                              asp-action="Logout">
+                            <button class="btn small secondary">
+                                Đăng xuất
+                            </button>
+                        </form>
+                    </div>
+                </header>
+
+                <div class="content">
+
+                    @if (TempData["Ok"] is string ok)
+                    {
+                        <div class="alert success" role="status">
+                            @ok
+                        </div>
+                    }
+
+                    @if (TempData["Error"] is string error)
+                    {
+                        <div class="alert error" role="alert">
+                            @error
+                        </div>
+                    }
+
+                    @RenderBody()
+
+                    <footer>
+                        NovaStay <span>·</span>
+                        Quản lý khách sạn &amp; tích hợp dữ liệu
+                    </footer>
+
+                </div>
+            </main>
+        </div>
+    }
+    else
+    {
+        <main class="public-content">
+            @RenderBody()
+        </main>
+    }
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

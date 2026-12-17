@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Tra cứu nhanh";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">GLOBAL SEARCH</p>
+        <h1>Tra cứu nhanh</h1>
+        <p class="muted">Tìm khách hàng, phòng hoặc dịch vụ trong một ô tìm kiếm.</p>
+    </div>
+</div>
+<section class="panel">
+    <label class="field">
+        Từ khóa
+        <input id="live-search" placeholder="Nhập mã hoặc tên..." data-url="@Url.Action("Results","Search")" autocomplete="off" maxlength="100"/>
+    </label>
+    <p id="search-status" class="muted" role="status">Nhập từ khóa để bắt đầu.</p>
+    <div id="search-results" class="search-results"></div>
+</section>

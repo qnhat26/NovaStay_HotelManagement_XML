@@ -1,0 +1,95 @@
+@model LoginForm
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="login-shell">
+
+    <section class="login-visual">
+
+        <div class="brand">
+            <span class="mark">N</span>
+
+            <span>
+                NovaStay
+                <span class="brand-sub">HOTEL MANAGEMENT</span>
+            </span>
+        </div>
+
+        <div>
+            <p class="eyebrow">
+                HOSPITALITY WORKSPACE
+            </p>
+
+            <h1>
+                Trải nghiệm vận hành.
+                <br />
+                Theo cách mới.
+            </h1>
+
+            <p>
+                Quản lý lưu trú, dịch vụ và tài chính liền mạch.
+            </p>
+
+            <div class="login-decoration">
+                <span>01</span>
+                <span>
+                    FRONT
+                    <br />
+                    DESK
+                </span>
+            </div>
+        </div>
+
+        <small>
+            HOTEL MANAGEMENT SYSTEM / CODE FIRST
+        </small>
+
+    </section>
+
+    <section class="login-form">
+
+        <form asp-action="Login" method="post">
+
+            <p class="eyebrow">WELCOME BACK</p>
+
+            <h1>Đăng nhập</h1>
+
+            <p class="muted">
+                Sử dụng tài khoản nhân viên để tiếp tục.
+            </p>
+
+            <div asp-validation-summary="All"
+                 class="validation">
+            </div>
+
+            <label class="field">
+                Tên đăng nhập
+
+                <input asp-for="UserName"
+                       autocomplete="username"
+                       placeholder="Tên tài khoản" />
+            </label>
+
+            <label class="field">
+                Mật khẩu
+
+                <input asp-for="Password"
+                       autocomplete="current-password"
+                       placeholder="Mật khẩu" />
+            </label>
+
+            <button class="btn primary wide">
+                Đăng nhập →
+            </button>
+
+            <p class="muted">
+                Liên hệ quản trị viên nếu cần cấp tài khoản.
+            </p>
+
+        </form>
+
+    </section>
+
+</div>

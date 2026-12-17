@@ -1,0 +1,47 @@
+@model HotelService
+
+@{
+    ViewData["Title"] = "Dịch vụ";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">HỒ SƠ</p>
+        <h1>@(Model.Id==0?"Thêm mới":"Cập nhật") · Dịch vụ</h1>
+    </div>
+    <a asp-action="Index" class="btn secondary">← Danh sách</a>
+</div>
+<form asp-action="Edit" method="post" class="panel form-panel">
+    <div asp-validation-summary="All" class="validation"></div>
+    <input asp-for="Id" type="hidden"/>
+    <div class="form-grid">
+        <label class="field">
+            Mã dịch vụ
+            <input asp-for="Code"/>
+            <span asp-validation-for="Code"></span>
+        </label>
+        <label class="field">
+            Tên dịch vụ
+            <input asp-for="Name"/>
+            <span asp-validation-for="Name"></span>
+        </label>
+        <label class="field">
+            Đơn giá
+            <input asp-for="Price" asp-format="{0:0.##}" type="number" step="0.01" min="0"/>
+            <span asp-validation-for="Price"></span>
+        </label>
+        <label class="field">
+            Đơn vị
+            <input asp-for="Unit"/>
+            <span asp-validation-for="Unit"></span>
+        </label>
+        <label class="field">
+            Đang cung cấp
+            <input asp-for="IsActive"/>
+            <span asp-validation-for="IsActive"></span>
+        </label>
+    </div>
+    <div class="form-footer">
+        <a asp-action="Index" class="btn ghost">Hủy</a>
+        <button class="btn primary">Lưu thông tin</button>
+    </div>
+</form>

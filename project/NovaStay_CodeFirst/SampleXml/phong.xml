@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<PhongList>
+  <Room MaPhong="P101" TenPhong="Phòng 101" LoaiPhong="Standard" GiaPhong="550000.00" TrangThai="Trống"/>
+  <Room MaPhong="P102" TenPhong="Phòng 102" LoaiPhong="Standard" GiaPhong="550000.00" TrangThai="Trống"/>
+  <Room MaPhong="P201" TenPhong="Phòng 201" LoaiPhong="Deluxe" GiaPhong="900000.00" TrangThai="Trống"/>
+  <Room MaPhong="P202" TenPhong="Phòng 202" LoaiPhong="Deluxe" GiaPhong="900000.00" TrangThai="Bảo trì"/>
+  <Room MaPhong="P301" TenPhong="Phòng 301" LoaiPhong="Suite" GiaPhong="1500000.00" TrangThai="Trống"/>
+  <Room MaPhong="P302" TenPhong="Phòng 302" LoaiPhong="Suite" GiaPhong="1500000.00" TrangThai="Trống"/>
+  <Room MaPhong="P303" TenPhong="Phòng 303" LoaiPhong="Suite" GiaPhong="1200000.00" TrangThai="Trống"/>
+</PhongList>
