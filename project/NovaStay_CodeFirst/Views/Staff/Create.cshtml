@@ -1,0 +1,34 @@
+@model StaffForm
+
+@{
+    ViewData["Title"] = "Tạo tài khoản";
+}
+<div class="page-head">
+    <h1>Tạo tài khoản nhân viên</h1>
+    <a asp-action="Index" class="btn secondary">← Danh sách</a>
+</div>
+<form asp-action="Create" method="post" class="panel form-panel">
+    <div asp-validation-summary="All" class="validation"></div>
+    <div class="form-grid">
+        <label class="field">
+            Họ tên
+            <input asp-for="FullName"/>
+        </label>
+        <label class="field">
+            Tên đăng nhập
+            <input asp-for="UserName"/>
+        </label>
+        <label class="field">
+            Mật khẩu
+            <input asp-for="Password"/>
+        </label>
+        <label class="field">
+            Vai trò
+            <select asp-for="Role">
+                <option value="Reception">Lễ tân</option>
+                <option value="Admin">Quản trị</option>
+            </select>
+        </label>
+    </div>
+    <button class="btn primary">Tạo tài khoản</button>
+</form>

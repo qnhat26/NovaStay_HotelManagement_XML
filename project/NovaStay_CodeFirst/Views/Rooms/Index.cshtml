@@ -1,0 +1,89 @@
+@model List<Room>
+
+@{
+    ViewData["Title"] = "Sơ đồ phòng";
+    var occupied = (HashSet<int>) ViewBag.Occupied;
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">ROOM BOARD</p>
+        <h1>Sơ đồ phòng</h1>
+        <p class="muted">Theo dõi trạng thái vận hành từng phòng; lịch tương lai xem tại Đặt phòng.</p>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn primary" asp-action="Edit">+ Thêm phòng</a>
+    }
+</div>
+<div class="metrics">
+    <article>
+        <small>Phòng hiển thị</small>
+        <strong>@Model.Count</strong>
+    </article>
+    <article>
+        <small>Đang có khách</small>
+        <strong>@Model.Count(r=>occupied.Contains(r.Id))</strong>
+    </article>
+    <article>
+        <small>Sẵn sàng</small>
+        <strong>@Model.Count(r=>!occupied.Contains(r.Id)&&r.Condition==RoomCondition.Ready)</strong>
+    </article>
+    <article>
+        <small>Chờ dọn / bảo trì</small>
+        <strong>@Model.Count(r=>r.Condition!=RoomCondition.Ready)</strong>
+    </article>
+</div>
+<section class="panel">
+    <form method="get" class="filter">
+        <input name="q" value="@ViewBag.Q" placeholder="Tìm mã hoặc tên phòng"/>
+        <button class="btn secondary">Tìm kiếm</button>
+        <a asp-action="Index" class="btn ghost">Xóa lọc</a>
+    </form>
+    @foreach (var floor in Model.GroupBy(r=>r.Floor).OrderBy(g=>g.Key))
+    {
+        <h2>Tầng @floor.Key</h2>
+        <div class="room-grid">
+            @foreach (var r in floor)
+            {
+                <article class="room-card">
+                    <div class="room-top">
+                        <h2>@r.Code</h2>
+                        <span class="tag @(occupied.Contains(r.Id)?"busy":"")">@(occupied.Contains(r.Id)?"Có khách":Labels.Condition(r.Condition))</span>
+                    </div>
+                    <p class="muted">@r.Name · @(r.RoomType?.Name) · @(r.RoomType?.Capacity) khách</p>
+                    <p class="price">@Labels.Money(r.NightlyRate) <small>/ đêm</small></p>
+                    <div class="actions">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@r.Id" class="btn small secondary">Sửa</a>
+                            <form asp-action="Delete" method="post" data-confirm="Xóa phòng này?">
+                                <input type="hidden" name="id" value="@r.Id"/>
+                                <button class="btn small danger">Xóa</button>
+                            </form>
+                        }
+                        @if (!occupied.Contains(r.Id)&&(User.IsInRole("Admin")||r.Condition!=RoomCondition.Maintenance))
+                        {
+                            <form class="inline" asp-action="Condition" method="post">
+                                <input type="hidden" name="id" value="@r.Id"/>
+                                <select name="condition" aria-label="Tình trạng phòng">
+                                    <option value="Ready" selected="@(r.Condition==RoomCondition.Ready)">Sẵn sàng</option>
+                                    <option value="Cleaning" selected="@(r.Condition==RoomCondition.Cleaning)">Chờ dọn</option>
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <option value="Maintenance" selected="@(r.Condition==RoomCondition.Maintenance)">Bảo trì</option>
+                                    }
+                                </select>
+                                <button class="btn small secondary">Cập nhật</button>
+                            </form>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+        <div style="height:18px"></div>
+    }
+    @if (!Model.Any())
+    {
+        <p class="empty">Không có phòng phù hợp.</p>
+    }
+</section>

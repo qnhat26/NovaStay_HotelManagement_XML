@@ -1,0 +1,42 @@
+@model RoomType
+
+@{
+    ViewData["Title"] = "Loại phòng";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">HỒ SƠ</p>
+        <h1>@(Model.Id==0?"Thêm mới":"Cập nhật") · Loại phòng</h1>
+    </div>
+    <a asp-action="Index" class="btn secondary">← Danh sách</a>
+</div>
+<form asp-action="Edit" method="post" class="panel form-panel">
+    <div asp-validation-summary="All" class="validation"></div>
+    <input asp-for="Id" type="hidden"/>
+    <div class="form-grid">
+        <label class="field">
+            Mã loại
+            <input asp-for="Code"/>
+            <span asp-validation-for="Code"></span>
+        </label>
+        <label class="field">
+            Tên loại
+            <input asp-for="Name"/>
+            <span asp-validation-for="Name"></span>
+        </label>
+        <label class="field">
+            Sức chứa
+            <input asp-for="Capacity"/>
+            <span asp-validation-for="Capacity"></span>
+        </label>
+        <label class="field">
+            Mô tả
+            <input asp-for="Description"/>
+            <span asp-validation-for="Description"></span>
+        </label>
+    </div>
+    <div class="form-footer">
+        <a asp-action="Index" class="btn ghost">Hủy</a>
+        <button class="btn primary">Lưu thông tin</button>
+    </div>
+</form>

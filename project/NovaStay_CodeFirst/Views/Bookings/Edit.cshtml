@@ -1,0 +1,53 @@
+@model BookingForm
+
+@{
+    ViewData["Title"] = "Đặt phòng";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">RESERVATION FORM</p>
+        <h1>@(Model.Id==0?"Tạo đặt phòng":"Sửa đặt phòng")</h1>
+        <p class="muted">Kiểm tra trùng lịch, sức chứa và trạng thái phòng khi lưu.</p>
+    </div>
+    <a asp-action="Index" class="btn secondary">← Danh sách</a>
+</div>
+<form asp-action="Edit" method="post" class="panel form-panel">
+    <input asp-for="Id" type="hidden"/>
+    <div asp-validation-summary="All" class="validation"></div>
+    <div class="form-grid">
+        <label class="field">
+            Khách hàng
+            <select asp-for="CustomerId" asp-items="ViewBag.Customers">
+                <option value="">Chọn khách hàng</option>
+            </select>
+            <a asp-controller="Customers" asp-action="Edit">+ Tạo hồ sơ khách hàng</a>
+        </label>
+        <label class="field">
+            Phòng
+            <select asp-for="RoomId" asp-items="ViewBag.Rooms">
+                <option value="">Chọn phòng</option>
+            </select>
+        </label>
+        <label class="field">
+            Ngày nhận
+            <input asp-for="Arrival" type="date"/>
+        </label>
+        <label class="field">
+            Ngày trả
+            <input asp-for="Departure" type="date"/>
+        </label>
+        <label class="field">
+            Số khách
+            <input asp-for="Guests" min="1" max="30"/>
+        </label>
+        <label class="field">
+            Ghi chú
+            <textarea asp-for="Notes" rows="3"></textarea>
+        </label>
+    </div>
+    <div class="note">Khoảng ngày tính theo đêm. Ngày trả không tính là một đêm mới. Đơn giá được chốt khi đặt phòng.</div>
+    <div class="form-footer">
+        <a class="btn ghost" asp-action="Index">Hủy</a>
+        <button class="btn primary">Xác nhận đặt phòng</button>
+    </div>
+</form>

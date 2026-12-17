@@ -1,0 +1,46 @@
+@model List<AppUser>
+
+@{
+    ViewData["Title"] = "Nhân viên";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">ACCESS MANAGEMENT</p>
+        <h1>Nhân viên</h1>
+    </div>
+    <a asp-action="Create" class="btn primary">+ Tạo tài khoản</a>
+</div>
+<section class="panel">
+    <table>
+        <thead>
+            <tr>
+                <th>Tên đăng nhập</th>
+                <th>Họ tên</th>
+                <th>Vai trò</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                var role = ((Dictionary<string, string>) ViewBag.Roles)[u.Id];
+                <tr>
+                    <td>@u.UserName</td>
+                    <td>@u.FullName</td>
+                    <td>@role</td>
+                    <td>@(u.LockoutEnd>DateTimeOffset.UtcNow?"Đang khóa":"Hoạt động")</td>
+                    <td>
+                        @if (!role.Contains("Admin"))
+                        {
+                            <form asp-action="Toggle" method="post" data-confirm="Thay đổi trạng thái tài khoản?">
+                                <input type="hidden" name="id" value="@u.Id"/>
+                                <button class="btn small secondary">@(u.LockoutEnd>DateTimeOffset.UtcNow.AddDays(1)?"Mở khóa":"Khóa")</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

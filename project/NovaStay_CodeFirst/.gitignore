@@ -1,0 +1,35 @@
+# Visual Studio / .NET build artifacts
+.vs/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local configuration and secrets (use dotnet user-secrets)
+secrets.json
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+appsettings.Production.json
+
+# Local databases, logs, backups and exported customer data
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.log
+/Logs/
+/Exports/
+/Backups/
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

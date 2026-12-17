@@ -1,0 +1,10 @@
+@model string
+
+@{
+    ViewData["Title"] = "Xem XML";
+}
+<div class="page-head">
+    <h1>Xem XML · @ViewBag.Kind</h1>
+    <a asp-action="Index" class="btn secondary">← XML Center</a>
+</div>
+<pre class="xml-preview">@Model</pre>

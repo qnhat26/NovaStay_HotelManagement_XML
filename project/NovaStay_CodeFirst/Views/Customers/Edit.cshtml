@@ -1,0 +1,52 @@
+@model Customer
+
+@{
+    ViewData["Title"] = "Khách hàng";
+}
+<div class="page-head">
+    <div>
+        <p class="eyebrow">HỒ SƠ</p>
+        <h1>@(Model.Id==0?"Thêm mới":"Cập nhật") · Khách hàng</h1>
+    </div>
+    <a asp-action="Index" class="btn secondary">← Danh sách</a>
+</div>
+<form asp-action="Edit" method="post" class="panel form-panel">
+    <div asp-validation-summary="All" class="validation"></div>
+    <input asp-for="Id" type="hidden"/>
+    <div class="form-grid">
+        <label class="field">
+            Mã khách
+            <input asp-for="Code"/>
+            <span asp-validation-for="Code"></span>
+        </label>
+        <label class="field">
+            Họ tên
+            <input asp-for="FullName"/>
+            <span asp-validation-for="FullName"></span>
+        </label>
+        <label class="field">
+            Điện thoại
+            <input asp-for="Phone"/>
+            <span asp-validation-for="Phone"></span>
+        </label>
+        <label class="field">
+            Email
+            <input asp-for="Email"/>
+            <span asp-validation-for="Email"></span>
+        </label>
+        <label class="field">
+            CCCD
+            <input asp-for="IdentityNumber"/>
+            <span asp-validation-for="IdentityNumber"></span>
+        </label>
+        <label class="field">
+            Địa chỉ
+            <input asp-for="Address"/>
+            <span asp-validation-for="Address"></span>
+        </label>
+    </div>
+    <div class="form-footer">
+        <a asp-action="Index" class="btn ghost">Hủy</a>
+        <button class="btn primary">Lưu thông tin</button>
+    </div>
+</form>
